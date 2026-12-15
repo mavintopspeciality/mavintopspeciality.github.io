@@ -153,7 +153,7 @@ export const DoctorsData = {
     },
     {
       img: DSC_2622,
-      name: 'Dr. Prajna.K.Mavintop, M.B.B.S, M.S( OBG) , FRM',
+      name: 'Dr. Prajna.K.Mavintop, M.B.B.S, M.S( OBG)',
       job: 'Fellowship in advance laparoscopy , fellowship in cosmetic and regenerative gynaecology',
     },
     {
