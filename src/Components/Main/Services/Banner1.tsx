@@ -20,7 +20,7 @@ const Banner1 = () => {
       <div className="bg-[#edf5fb] rounded-[1.5rem] p-4 sm:p-6 w-full flex items-center justify-center overflow-hidden">
         <img
           src={Banner1Data.img}
-          alt="Best medical treatment"
+          alt="Mavintop Hospital specialist doctors and comprehensive medical care"
           className="w-full h-auto object-contain"
         />
       </div>

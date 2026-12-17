@@ -105,8 +105,8 @@ const Home: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Mavintop | Mavintop Hospital Davanagere - Maternal & Child Health, Infertility Care</title>
-        <meta name="description" content="Mavintop Hospital (mavintop) in Davanagere, Karnataka, is the top choice for maternal and child health, infertility care, gynecology, pediatrics, and advanced medical services. Trusted since 2010. Visit https://www.mavintophospital.com/ for the best care." />
+        <title>Mavintop Hospital Davanagere | Mother, Child &amp; Infertility Care</title>
+        <meta name="description" content="Mavintop Hospital in Davanagere provides maternity, gynecology, infertility, IVF, neonatal, pediatric, emergency, and intensive care. Book an appointment or call 08192-222266." />
         <meta name="robots" content="index, follow" />
       </Helmet>
       <SectionWrapper id="home">
@@ -151,7 +151,7 @@ const Home: React.FC = () => {
                 <img
                   key={idx}
                   src={img}
-                  alt={`Mavintop Hospital gallery image ${idx + 1}`}
+                  alt={`Mavintop Hospital facilities and patient care in Davanagere — view ${idx + 1}`}
                   decoding="async"
                   loading={idx === 0 ? 'eager' : 'lazy'}
                   className={`absolute top-0 left-0 w-full h-full object-cover object-center [backface-visibility:hidden] [transform:translateZ(0)] transition-opacity duration-700 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
@@ -204,7 +204,7 @@ const Home: React.FC = () => {
                 <img
                   ref={lightboxImgRef}
                   src={heroImages[lightboxIndex]}
-                  alt={`hero${lightboxIndex}`}
+                  alt={`Mavintop Hospital Davanagere gallery image ${lightboxIndex + 1}`}
                   className="max-h-[95vh] max-w-[98vw] rounded-2xl shadow-2xl object-contain bg-white"
                   onClick={e => e.stopPropagation()}
                   tabIndex={0}
@@ -231,13 +231,13 @@ const Home: React.FC = () => {
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#128ef3]">About Mavintop</p>
           <h5 className="font-display text-3xl sm:text-5xl font-bold mb-6 text-[#18324f] tracking-tight">About Mavintop Hospital</h5>
           <p className="text-sm sm:text-base md:text-lg leading-8 text-[#52677d]">
-            <span className="font-bold text-[#1d4d85]">Mavintop Hospital</span> is a speciality hospital dedicated to women's health, maternal and child health, established in 2010. We provide care in areas of preconceptional counselling, complete evaluation of infertility couple and provide services like ART Treatment (IVF & ICSI), IUI, Antenatal ultrasound, Antenatal care (maternal and fetal workup), genetic evaluation of couple and fetus, high risk pregnancy management, intrapartum care, labour analgesia, delivery services (24x7), equipped with HDU, obstetric ICU (24X7) & NICU, postnatal care, family planning services.
+            <span className="font-bold text-[#1d4d85]">Mavintop Hospital</span> is a specialty hospital dedicated to women's health, maternal and child health, established in 2010. We provide care in preconception counseling, complete evaluation of infertile couples, and services such as ART treatment (IVF and ICSI), IUI, antenatal ultrasound, antenatal care (maternal and fetal workup), genetic evaluation of couples and fetuses, high-risk pregnancy management, intrapartum care, labor analgesia, delivery services (24×7), equipped with HDU, obstetric ICU (24×7), and NICU, postnatal care, and family planning services.
           </p>
           <p className="text-sm sm:text-base md:text-lg leading-8 text-[#52677d] mt-4 sm:mt-5">
-            Routine gynaecological care, perimenopausal and postmenopausal, menstrual disorders, routine gynaecological cancer screening, HPV vaccination, gynae-oncology services, surgeries for gynecological pathology, minimal invasive surgery (hysteroscopy & laparoscopy), specialised in vaginal surgeries.
+            Routine gynecological care, perimenopausal and postmenopausal care, menstrual disorders, routine gynecological cancer screening, HPV vaccination, gyne-oncology services, surgeries for gynecological conditions, minimally invasive surgery (hysteroscopy and laparoscopy), and specialized vaginal surgeries.
           </p>
           <p className="text-sm sm:text-base md:text-lg leading-8 text-[#52677d] mt-4 sm:mt-5">
-            Specialised in providing perinatal counselling evaluation, newborn intensive care, equipped with neonatal ventilators and incubators, complete vaccination of child from birth, lactational counselling, high risk neonate follow up, newborn screening for metabolic disorders, preterm care.
+            We specialize in perinatal counseling and evaluation, newborn intensive care, neonatal ventilators and incubators, complete childhood vaccination, lactation counseling, high-risk neonate follow-up, newborn screening for metabolic disorders, and preterm care.
           </p>
         </div>
         {/* <Appointment isOpen={isAppointmentOpen} onClose={closeAppointment} /> */}

@@ -57,7 +57,7 @@ export const ServicesData = [
       'Well equipped labour theatre with USG and NST machines with electronic maternal monitoring',
       'High dependency unit (HDU)',
       'Obstetric Intensive care unit (ICU)',
-      'Operation theratre',
+      'Operation theatre',
       'Emergency services -24x7',
       'Newborn care corner (NBCC) with well equipped resuscitation warmer',
       'Newborn Stabilization unit (NBSU)',
@@ -78,7 +78,7 @@ export const ServicesData = [
       'Perinatal counselling',
       'Genetic counseling',
       'Lactational counselling',
-      'Speciality clinics',
+      'Specialty clinics',
     ],
     subheading1: 'Obstetrics and Gynecology',
     texts1: [
@@ -129,11 +129,11 @@ export const ServicesData = [
 export const Banner1Data = {
   heading: 'We Are Always Here To Ensure Best Medical Treatment',
   texts: [
-    'Easy make appointment',
+    'Make an appointment easily',
     'Top specialist doctors',
     '24/7 service',
     'Compassionate and comprehensive care',
-    'Enrolment is quick and easy',
+    'Enrollment is quick and easy',
   ],
   img: Banner1,
 };
@@ -153,8 +153,8 @@ export const DoctorsData = {
     },
     {
       img: DSC_2622,
-      name: 'Dr. Prajna.K.Mavintop, M.B.B.S, M.S( OBG)',
-      job: 'Fellowship in advance laparoscopy , fellowship in cosmetic and regenerative gynaecology',
+      name: 'Dr. Prajna.K.Mavintop, M.B.B.S, M.S (OBG)',
+      job: 'Fellowship in advanced laparoscopy, fellowship in cosmetic and regenerative gynecology',
     },
     {
       img: DSC_2614,
@@ -187,26 +187,26 @@ export const FeedbackData = {
       img: user1,
       name: 'Ralph Edwards',
       job: 'Businessman',
-      desc: 'My experience with this hospital has been great. I highly recommend their services to anyone in need of quility healthcare. they truly prioritize patients care!',
+      desc: 'My experience with this hospital has been great. I highly recommend their services to anyone in need of quality healthcare. They truly prioritize patient care!',
     },
     {
       img: user2,
       name: 'Josh Smith',
       job: 'Engineer',
-      desc: 'The healthcare professionals were top-natch. they were knowledgeable, attentive, and took the time to answer all of my questions and address my concerns',
+      desc: 'The healthcare professionals were top-notch. They were knowledgeable, attentive, and took the time to answer all of my questions and address my concerns.',
     },
     {
       img: user3,
       name: 'Eleanor Pena',
       job: 'Teacher',
-      desc: "One thing that stood out to me was the efficiency of the service, i didn't have to wait long for my appointment, and the entire process was hassle-free experience",
+      desc: "One thing that stood out to me was the efficiency of the service; I didn't have to wait long for my appointment, and the entire process was hassle-free.",
     },
   ],
 };
 
 export const FooterData = {
   logo: logo,
-  addresses: ['Mavintop Hospital', 'Shamanur road, Davanagere-577004'],
+  addresses: ['Mavintop Hospital', 'Shamanur Road, Davanagere-577004'],
   phone: '08192-222266',
   email: 'mavintophospital@gmail.com',
   /* , 9845148562, 9483743532, 8722966603 */
@@ -244,5 +244,5 @@ export const contactDetails = {
 
 export const AboutUsData = {
   heading: '',
-  description: `Mavintop Hospital is a speciality hospital dedicated to women's health, maternal and child health, established in 2010. We provide care in areas of preconceptional counselling, complete evaluation of infertility couple and provide services like ART treatment (IVF & ICSI), IUI, Antenatal ultrasound, Antenatal care (maternal and fetal workup), genetic evaluation of couple and fetus, high risk pregnancy management, intrapartum care, labour analgesia, delivery services (24x7), equipped with HDU, obstetric ICU (24X7) & NICU, postnatal care, family planning services. Routine gynaecological care, perimenopausal and postmenopausal, menstrual disorders, routine gynaecological cancer screening, HPV vaccination, gynae-oncology services, surgeries for gynecological pathology, minimal invasive surgery (hysteroscopy & laparoscopy), specialised in vaginal surgeries. Specialised in providing perinatal counselling evaluation, newborn intensive care, equipped with neonatal ventilators and incubators, complete vaccination of child from birth, lactational counselling, high risk neonate follow up, newborn screening for metabolic disorders, preterm care.`,
+  description: `Mavintop Hospital is a specialty hospital dedicated to women's health, maternal and child health, established in 2010. We provide care in preconception counseling, complete evaluation of infertile couples, and services such as ART treatment (IVF and ICSI), IUI, antenatal ultrasound, antenatal care (maternal and fetal workup), genetic evaluation of couples and fetuses, high-risk pregnancy management, intrapartum care, labor analgesia, delivery services (24×7), equipped with HDU, obstetric ICU (24×7), and NICU, postnatal care, and family planning services. Routine gynecological care, perimenopausal and postmenopausal care, menstrual disorders, routine gynecological cancer screening, HPV vaccination, gyne-oncology services, surgeries for gynecological conditions, minimally invasive surgery (hysteroscopy and laparoscopy), and specialized vaginal surgeries. We specialize in perinatal counseling and evaluation, newborn intensive care, neonatal ventilators and incubators, complete childhood vaccination, lactation counseling, high-risk neonate follow-up, newborn screening for metabolic disorders, and preterm care.`,
 };

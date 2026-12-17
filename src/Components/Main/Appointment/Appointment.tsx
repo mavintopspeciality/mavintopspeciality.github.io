@@ -13,10 +13,10 @@ const Appointment: React.FC<AppointmentProps> = ({ isOpen, onClose }) => {
   return (
     <>
       <Helmet>
-        <title>Mavintop | Mavintop Hospital Davanagere - Maternal & Child Health, Infertility Care</title>
+        <title>Mavintop Hospital Davanagere | Mother, Child &amp; Infertility Care</title>
         <meta
           name="description"
-          content="Mavintop Hospital (mavintop) in Davanagere, Karnataka, is the top choice for maternal and child health, infertility care, gynecology, pediatrics, and advanced medical services. Trusted since 2010. Visit https://www.mavintophospital.com/ for the best care."
+          content="Mavintop Hospital in Davanagere provides maternity, gynecology, infertility, IVF, neonatal, pediatric, emergency, and intensive care. Book an appointment or call 08192-222266."
         />
         <meta name="robots" content="index, follow" />
       </Helmet>
