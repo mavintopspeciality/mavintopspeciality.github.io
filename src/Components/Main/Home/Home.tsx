@@ -15,7 +15,6 @@ import hero12 from '@/assets/Images/Hero/hero12.jpg';
 import hero13 from '@/assets/Images/Hero/hero13.jpg';
 import hero14 from '@/assets/Images/Hero/hero14.jpg';
 import hero15 from '@/assets/Images/Hero/hero15.jpg';
-import { AboutUsData } from '@/Components/Shared/Consts';
 import SectionWrapper from '../SectionWrapper';
 // import Appointment from '@/Components/Main/Appointment/Appointment';
 import { useState, useRef, useEffect } from 'react';
@@ -110,25 +109,51 @@ const Home: React.FC = () => {
         <meta name="robots" content="index, follow" />
       </Helmet>
       <SectionWrapper id="home">
-        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-6 sm:gap-8 md:gap-10 text-center md:text-left animate-fadeInUp">
-          <div className="tracking-wider md:tracking-normal w-full max-w-full md:max-w-xs lg:max-w-sm flex-shrink-0 text-center md:text-left px-2 sm:px-4 md:px-0">
-            <h1 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-2 text-gradient drop-shadow-md">Mavintop Hospital</h1>
-            <h2 className="text-base sm:text-xl lg:text-2xl font-semibold mb-2 text-primary">Maternal and Child Health | Infertility Care Unit (MICU)</h2>
-            <h3 className="text-sm sm:text-lg lg:text-xl font-medium mb-4 text-gray-700">Where Every Life Begins with Care and Compassion</h3>
-            <p className="text-xs sm:text-sm lg:text-base my-4 text-gray-800">Dedicated to excellence in maternal, child, and infertility care, empowering families with advanced medical expertise and unwavering compassion.</p>
-            <a href="#contact" className="inline-block mt-2 px-6 py-2 bg-primary text-white rounded-full shadow-lg hover:bg-[#158ace] transition-all duration-300 text-xs sm:text-sm lg:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-primary">Contact Us</a>
+        <div className="grid min-h-[560px] items-center gap-8 md:grid-cols-[0.82fr_1.18fr] lg:gap-12 text-center md:text-left animate-fadeInUp">
+          <div className="mx-auto w-full max-w-xl md:mx-0 md:pr-2">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d8e8f5] bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1d4d85] shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-[#128ef3]" />
+              Mavintop Hospital
+            </p>
+            <h1 className="font-display text-[3.1rem] leading-[0.94] sm:text-[4.1rem] lg:text-[5.25rem] font-bold tracking-[-0.055em] text-[#18324f]">
+              Care that begins <span className="italic text-[#128ef3]">with life.</span>
+            </h1>
+            <h2 className="mt-6 text-lg sm:text-xl font-bold text-[#1d4d85]">Maternal and Child Health | Infertility Care Unit (MICU)</h2>
+            <h3 className="mt-2 text-base sm:text-lg leading-relaxed text-[#64748b]">Where Every Life Begins with Care and Compassion</h3>
+            <p className="mt-5 max-w-lg text-sm sm:text-base leading-7 text-[#52677d]">Dedicated to excellence in maternal, child, and infertility care, empowering families with advanced medical expertise and unwavering compassion.</p>
+            <div className="mt-7 flex flex-col xs:flex-row items-stretch xs:items-center justify-center md:justify-start gap-3">
+              <a href="#contact" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#128ef3] px-7 py-3 text-sm font-bold text-white shadow-[0_14px_30px_rgba(18,142,243,0.25)] hover:-translate-y-0.5 hover:bg-[#0d78cd]">Book an appointment</a>
+              <a href="#services" className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#d6e5f2] bg-white px-7 py-3 text-sm font-bold text-[#1d4d85] shadow-sm hover:-translate-y-0.5 hover:border-[#128ef3]/40">Explore services</a>
+            </div>
+            <div className="mt-7 grid grid-cols-3 gap-2 border-t border-[#dfeaf4] pt-5 text-center md:text-left">
+              <div>
+                <p className="text-lg sm:text-xl font-bold text-[#18324f]">Since 2010</p>
+                <p className="mt-1 text-[11px] sm:text-xs text-[#64748b]">Trusted care</p>
+              </div>
+              <div className="border-x border-[#dfeaf4] px-2">
+                <p className="text-lg sm:text-xl font-bold text-[#18324f]">24×7</p>
+                <p className="mt-1 text-[11px] sm:text-xs text-[#64748b]">Emergency care</p>
+              </div>
+              <div>
+                <p className="text-lg sm:text-xl font-bold text-[#18324f]">MICU</p>
+                <p className="mt-1 text-[11px] sm:text-xs text-[#64748b]">Infertility unit</p>
+              </div>
+            </div>
           </div>
           <div
             ref={sliderRef}
-            className="w-full md:w-[65%] lg:w-[70%] xl:w-[75%] relative max-w-5xl mx-auto animate-fadeIn min-h-[180px] sm:min-h-[220px] md:min-h-0"
+            className="relative w-full max-w-4xl mx-auto min-h-[280px] sm:min-h-[360px] md:min-h-0"
           >
-            <div className="overflow-hidden rounded-2xl shadow-2xl aspect-[16/9] bg-gray-100 cursor-pointer group min-h-[180px] sm:min-h-[220px]" onClick={() => openLightbox(currentSlide)}>
+            <div className="absolute -inset-8 -z-10 rounded-full bg-[#75c6fc]/10 blur-3xl" />
+            <div className="relative overflow-hidden rounded-[2rem] shadow-[0_28px_70px_rgba(29,77,133,0.16)] ring-1 ring-[#dfeaf4] aspect-[4/3] sm:aspect-[16/10] md:aspect-[4/3] bg-[#edf5fb] cursor-pointer group" onClick={() => openLightbox(currentSlide)}>
               {heroImages.map((img, idx) => (
                 <img
                   key={idx}
                   src={img}
-                  alt={`hero${idx}`}
-                  className={`absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-700 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
+                  alt={`Mavintop Hospital gallery image ${idx + 1}`}
+                  decoding="async"
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  className={`absolute top-0 left-0 w-full h-full object-cover object-center [backface-visibility:hidden] [transform:translateZ(0)] transition-opacity duration-700 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
                   style={{ pointerEvents: idx === currentSlide ? 'auto' : 'none' }}
                 />
               ))}
@@ -143,7 +168,7 @@ const Home: React.FC = () => {
                 <button
                   key={idx}
                   onClick={() => goToSlide(idx)}
-                  className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full border-2 border-white transition-all duration-200 ${idx === currentSlide ? 'bg-blue-500 scale-110 sm:scale-125 shadow' : 'bg-white/70 hover:bg-blue-200'}`}
+                  className={`h-2 rounded-full border border-white/90 transition-all duration-300 ${idx === currentSlide ? 'w-7 bg-[#128ef3] shadow' : 'w-2 bg-white/80 hover:bg-[#75c6fc]'}`}
                   aria-label={`Go to slide ${idx + 1}`}
                 />
               ))}
@@ -200,15 +225,17 @@ const Home: React.FC = () => {
             )}
           </div>
         </div>
-        <div className="bg-white/90 p-4 sm:p-8 md:p-10 rounded-2xl shadow-xl max-w-4xl mx-auto text-center mt-8 sm:mt-12 animate-fadeIn">
-          <h5 className="text-2xl sm:text-4xl font-extrabold mb-4 sm:mb-6 text-gradient drop-shadow-md">{AboutUsData.heading}</h5>
-          <p className="text-sm sm:text-lg md:text-xl leading-relaxed text-gray-800">
-            <span className="font-semibold text-primary">Mavintop Hospital</span> is a speciality hospital dedicated to women's health, maternal and child health, established in 2010. We provide care in areas of preconceptional counselling, complete evaluation of infertility couple and provide services like ART Treatment (IVF & ICSI), IUI, Antenatal ultrasound, Antenatal care (maternal and fetal workup), genetic evaluation of couple and fetus, high risk pregnancy management, intrapartum care, labour analgesia, delivery services (24x7), equipped with HDU, obstetric ICU (24X7) & NICU, postnatal care, family planning services.
+        <div className="relative overflow-hidden bg-white/90 p-6 sm:p-10 md:p-12 rounded-[2rem] border border-[#dfeaf4] shadow-[0_20px_60px_rgba(29,77,133,0.08)] max-w-5xl mx-auto text-left mt-10 sm:mt-16 animate-fadeIn">
+          <div className="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-[#128ef3] to-[#75c6fc]" />
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#128ef3]">About Mavintop</p>
+          <h5 className="font-display text-3xl sm:text-5xl font-bold mb-6 text-[#18324f] tracking-tight">About Mavintop Hospital</h5>
+          <p className="text-sm sm:text-base md:text-lg leading-8 text-[#52677d]">
+            <span className="font-bold text-[#1d4d85]">Mavintop Hospital</span> is a speciality hospital dedicated to women's health, maternal and child health, established in 2010. We provide care in areas of preconceptional counselling, complete evaluation of infertility couple and provide services like ART Treatment (IVF & ICSI), IUI, Antenatal ultrasound, Antenatal care (maternal and fetal workup), genetic evaluation of couple and fetus, high risk pregnancy management, intrapartum care, labour analgesia, delivery services (24x7), equipped with HDU, obstetric ICU (24X7) & NICU, postnatal care, family planning services.
           </p>
-          <p className="text-sm sm:text-lg md:text-xl leading-relaxed text-gray-800 mt-2 sm:mt-4">
+          <p className="text-sm sm:text-base md:text-lg leading-8 text-[#52677d] mt-4 sm:mt-5">
             Routine gynaecological care, perimenopausal and postmenopausal, menstrual disorders, routine gynaecological cancer screening, HPV vaccination, gynae-oncology services, surgeries for gynecological pathology, minimal invasive surgery (hysteroscopy & laparoscopy), specialised in vaginal surgeries.
           </p>
-          <p className="text-sm sm:text-lg md:text-xl leading-relaxed text-gray-800 mt-2 sm:mt-4">
+          <p className="text-sm sm:text-base md:text-lg leading-8 text-[#52677d] mt-4 sm:mt-5">
             Specialised in providing perinatal counselling evaluation, newborn intensive care, equipped with neonatal ventilators and incubators, complete vaccination of child from birth, lactational counselling, high risk neonate follow up, newborn screening for metabolic disorders, preterm care.
           </p>
         </div>

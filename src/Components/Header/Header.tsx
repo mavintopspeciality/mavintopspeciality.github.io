@@ -24,29 +24,33 @@ const Header = () => {
 
   return (
     <header
-      className={`backdrop-blur-md bg-white/80 border-b border-blue-100 shadow-sm ${flexBetween} ${
-        isTopOfPage ? '' : 'bg-[#e3f0ff]/90'
-      } transition fixed top-0 z-30 w-full p-2 px-2 sm:px-4 md:px-8 lg:px-16`}
+      className={`backdrop-blur-xl bg-white/90 border-b border-[#dfeaf4]/90 ${
+        isTopOfPage
+          ? 'shadow-[0_1px_0_rgba(29,77,133,0.03)]'
+          : 'shadow-[0_10px_30px_rgba(29,77,133,0.08)]'
+      } transition-all duration-300 fixed top-0 z-30 w-full h-[68px] sm:h-[78px] px-4 sm:px-6 md:px-10 lg:px-14`}
       aria-label="Main header"
     >
-      <a
-        href="#home"
-        className="flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary rounded"
-      >
-        <img
-          className="w-10 sm:w-20 drop-shadow-md"
-          src={Logo}
-          alt="Mavintop Hospital Logo"
+      <div className="mx-auto flex h-full w-full max-w-[1320px] items-center justify-between">
+        <a
+          href="#home"
+          className="flex items-center gap-2 rounded focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          <img
+            className="w-11 sm:w-14 drop-shadow-sm"
+            src={Logo}
+            alt="Mavintop Hospital Logo"
+          />
+          <span className="font-bold text-xl sm:text-2xl text-[#1d4d85] tracking-[-0.04em]">
+            Mavintop
+          </span>
+        </a>
+        <NavBar
+          flexBetween={flexBetween}
+          selectedPage={selectedPage}
+          setSelectedPage={setSelectedPage}
         />
-        <span className="font-extrabold text-xl sm:text-2xl text-gradient tracking-tight">
-          Mavintop
-        </span>
-      </a>
-      <NavBar
-        flexBetween={flexBetween}
-        selectedPage={selectedPage}
-        setSelectedPage={setSelectedPage}
-      />
+      </div>
     </header>
   );
 };

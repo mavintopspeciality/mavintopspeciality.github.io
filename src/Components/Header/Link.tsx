@@ -18,9 +18,9 @@ const Link = ({ page, selectedPage, setSelectedPage }: Props) => {
     <AnchorLink
       className={`${
         selectedPage === lowerCasePage
-          ? 'text-primary border-b-2 mt-0.5 border-[#2b7dad]'
-          : 'text-[#1d4d85]'
-      } transition font-bold text-lg duration-500 hover:text-[#2b7dad]`}
+          ? 'bg-[#edf6ff] text-[#128ef3] border border-[#d7e9f8]'
+          : 'text-[#1d4d85] border border-transparent'
+      } rounded-full px-4 py-2 text-sm font-bold transition-all duration-200 hover:bg-[#edf6ff] hover:text-[#128ef3]`}
       href={`#${lowerCasePage}`}
       onClick={handleLinkClick}
     >

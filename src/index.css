@@ -1,41 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Varela+Round&family=Inter:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap');
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
+
+:root {
+  --primary: #128ef3;
+  --primary-deep: #1d4d85;
+  --secondary: #75c6fc;
+  --ink: #18324f;
+  --muted: #64748b;
+  --surface: #ffffff;
+  --line: #dfeaf4;
+}
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Inter', 'Varela Round', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   scroll-behavior: smooth;
 }
 
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 body {
-  background: linear-gradient(135deg, #f7faff 0%, #e3f0ff 100%);
-  color: #1d4d85;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(circle at 10% 5%, rgba(117, 198, 252, 0.18), transparent 26rem),
+    radial-gradient(circle at 92% 22%, rgba(18, 142, 243, 0.07), transparent 30rem),
+    linear-gradient(180deg, #f9fcff 0%, #f6faff 58%, #f9fcff 100%);
+  color: var(--ink);
   min-height: 100vh;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  image-rendering: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  max-width: 100%;
+}
+
+::selection {
+  background: #75c6fc;
+  color: #18324f;
 }
 
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
-  border-radius: 10px;
-  background: #e3f0ff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #6aa6ff;
-  border-radius: 4px;
+  background: #9cbddd;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #a7c4ff;
-  border-radius: 4px;
+  background: #edf4fb;
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #128ef3 0%, #75c6fc 100%);
+  background: linear-gradient(100deg, #1d4d85 0%, #128ef3 72%, #75c6fc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -44,27 +76,70 @@ body {
 .app {
   min-width: 320px;
   min-height: 100vh;
-  background: none;
+  background:
+    linear-gradient(rgba(255,255,255,0.16), rgba(255,255,255,0.16)),
+    none;
 }
 
-button, .btn {
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
-  outline: none;
+.app section {
+  isolation: isolate;
+}
+
+.app section:nth-of-type(even) {
+  position: relative;
+}
+
+.app section:nth-of-type(even)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4.5rem -100vw 1.5rem;
+  background: linear-gradient(180deg, rgba(237, 246, 253, 0.58), rgba(247, 251, 255, 0.30));
+  border-top: 1px solid rgba(223, 234, 244, 0.72);
+  border-bottom: 1px solid rgba(223, 234, 244, 0.72);
+}
+
+button, .btn, a {
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 button:active, .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(18, 142, 243, 0.24);
+  outline-offset: 3px;
 }
 
 input, textarea, select {
   font-family: inherit;
-  border-radius: 0.5rem;
-  border: 1px solid #cfe2ff;
+  border-radius: 0.75rem;
+  border: 1px solid #d6e5f2;
   padding: 0.75rem 1rem;
-  transition: border 0.2s, box-shadow 0.2s;
+  transition: border 180ms ease, box-shadow 180ms ease;
 }
 
 input:focus, textarea:focus, select:focus {
-  border-color: #128ef3;
-  box-shadow: 0 0 0 2px #75c6fc33;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(18, 142, 243, 0.10);
+}
+
+.font-display {
+  font-family: 'Newsreader', serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .app section:nth-of-type(even)::before {
+    inset: 3.5rem -100vw 1rem;
+  }
 }

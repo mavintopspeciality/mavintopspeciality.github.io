@@ -4,45 +4,110 @@ import { timingsAndHolidays, googleMapUrl } from '@/Components/Shared/Consts';
 import SectionWrapper from '../SectionWrapper';
 
 const Contact: React.FC = () => {
+    const visitRows = [
+        { label: 'Neonatal & pediatric OPD', value: timingsAndHolidays.neonatalPediatricOPD },
+        { label: 'Obstetrics & gynaecology OPD', value: timingsAndHolidays.obstetricsGynecologyOPD },
+        { label: 'Sunday', value: timingsAndHolidays.sunday },
+        { label: 'General holidays', value: timingsAndHolidays.generalHolidays },
+        { label: 'Spot appointments', value: timingsAndHolidays.appointmentsOnSpot },
+        { label: 'Phone appointments', value: timingsAndHolidays.appointmentsPhone },
+    ];
+
     return (
         <>
             <Helmet>
-                <title>Mavintop | Mavintop Hospital Davanagere - Maternal & Child Health, Infertility Care</title>
+                <title>Mavintop | Mavintop Hospital Davanagere - Maternal &amp; Child Health, Infertility Care</title>
                 <meta name="description" content="Mavintop Hospital (mavintop) in Davanagere, Karnataka, is the top choice for maternal and child health, infertility care, gynecology, pediatrics, and advanced medical services. Trusted since 2010. Visit https://www.mavintophospital.com/ for the best care." />
                 <meta name="robots" content="index, follow" />
             </Helmet>
             <SectionWrapper id="contact">
-            <div className="container mx-auto p-2 sm:p-4 md:p-8 animate-fadeInUp flex flex-col items-center w-full">
-                <h1 className="text-3xl sm:text-4xl font-extrabold mb-6 text-center text-gradient drop-shadow-md">Contact Us</h1>
-                <div className="mb-8 bg-white/90 rounded-2xl shadow-xl p-4 sm:p-6 md:p-8 w-full max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl">
-                    <h2 className="text-2xl font-bold mb-4 text-primary">Timings and Holidays</h2>
-                    <ul className="list-disc list-inside space-y-2 pl-5 text-gray-800 text-sm sm:text-base">
-                        <li><strong>Neonatal and pediatric OPD:</strong> {timingsAndHolidays.neonatalPediatricOPD}</li>
-                        <li><strong>Obstetrics and gynaecology OPD:</strong> {timingsAndHolidays.obstetricsGynecologyOPD}</li>
-                        <li><strong>Sunday:</strong> {timingsAndHolidays.sunday}</li>
-                        <li><strong>General holidays:</strong> {timingsAndHolidays.generalHolidays}</li>
-                        <li><strong>Emergency services:</strong> {timingsAndHolidays.emergencyServices}</li>
-                        <li><strong>For Appointments:</strong> {timingsAndHolidays.appointmentsOnSpot}</li>
-                        <li><strong>For Appointments over Phone:</strong> {timingsAndHolidays.appointmentsPhone}</li>
-                    </ul>
-                    <p className="mt-4 text-gray-800 text-sm sm:text-base"><strong>Email:</strong> {timingsAndHolidays.email}</p>
-                    <p className="mt-4 text-gray-800 text-sm sm:text-base"><strong>Contact:</strong> {timingsAndHolidays.contact}</p>
-                </div>
-                <div className="my-8 animate-fadeIn w-full max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl">
-                    <h2 className="text-2xl font-bold mb-4 text-center text-primary">Our Location</h2>
-                    <div className="relative overflow-hidden rounded-2xl shadow-lg border border-blue-100 w-full aspect-[16/9]">
-                        <iframe 
-                            src={googleMapUrl} 
-                            className="absolute top-0 left-0 w-full h-full rounded-2xl" 
-                            style={{ border: 0 }} 
-                            allowFullScreen={true} 
-                            loading="lazy" 
-                            referrerPolicy="no-referrer-when-downgrade"
-                            title="Google Map Location">
-                        </iframe>
+                <div className="container mx-auto w-full animate-fadeInUp">
+                    <div className="mb-8 text-center sm:mb-10">
+                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#128ef3]">Visit or call</p>
+                        <h1 className="font-display text-4xl font-bold tracking-tight text-[#18324f] sm:text-6xl">Contact Us</h1>
+                    </div>
+
+                    <div className="grid w-full gap-5 lg:grid-cols-[0.92fr_1.08fr] lg:gap-6">
+                        <div className="overflow-hidden rounded-[1.75rem] border border-[#dfeaf4] bg-white shadow-[0_20px_55px_rgba(29,77,133,0.08)]">
+                            <div className="flex items-center justify-between border-b border-[#e8f0f7] px-5 py-5 sm:px-7">
+                                <div>
+                                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#128ef3]">Plan your visit</p>
+                                    <h2 className="mt-1 text-2xl font-bold text-[#18324f]">Timings &amp; holidays</h2>
+                                </div>
+                                <span className="hidden rounded-full bg-[#edf7ff] px-3 py-2 text-xs font-bold text-[#1d4d85] sm:block">
+                                    Emergency · 24 × 7
+                                </span>
+                            </div>
+
+                            <dl className="divide-y divide-[#edf3f8] px-5 sm:px-7">
+                                {visitRows.map((row) => (
+                                    <div key={row.label} className="grid gap-1 py-3.5 sm:grid-cols-[0.82fr_1.18fr] sm:gap-5">
+                                        <dt className="text-sm font-bold text-[#1d4d85]">{row.label}</dt>
+                                        <dd className="text-sm leading-relaxed text-[#52677d]">{row.value}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+
+                            <div className="grid gap-3 border-t border-[#e8f0f7] bg-[#f7fbff] p-5 sm:grid-cols-2 sm:p-7">
+                                <a
+                                    href={`mailto:${timingsAndHolidays.email}`}
+                                    className="group flex min-w-0 items-center gap-3 rounded-2xl border border-[#dfeaf4] bg-white p-4 hover:border-[#75c6fc] hover:shadow-md"
+                                >
+                                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#edf6ff] text-[#128ef3]" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2"><path d="M3 6.5h18v11H3z"/><path d="m3 7 9 7 9-7"/></svg>
+                                    </span>
+                                    <span className="min-w-0">
+                                        <span className="block text-xs font-bold uppercase tracking-wider text-[#64748b]">Email</span>
+                                        <span className="mt-0.5 block break-all text-sm font-bold text-[#1d4d85] group-hover:text-[#128ef3]">{timingsAndHolidays.email}</span>
+                                    </span>
+                                </a>
+                                <a
+                                    href={`tel:${timingsAndHolidays.contact.split(',')[0].trim()}`}
+                                    className="group flex items-center gap-3 rounded-2xl border border-[#dfeaf4] bg-white p-4 hover:border-[#75c6fc] hover:shadow-md"
+                                >
+                                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#edf6ff] text-[#128ef3]" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2"><path d="M7.2 3h3l1.2 4.4-2 1.5a15 15 0 0 0 5.7 5.7l1.5-2 4.4 1.2v3c0 2.2-1.8 4-4 4C10.2 20.8 3.2 13.8 3.2 7c0-2.2 1.8-4 4-4Z"/></svg>
+                                    </span>
+                                    <span>
+                                        <span className="block text-xs font-bold uppercase tracking-wider text-[#64748b]">Call us</span>
+                                        <span className="mt-0.5 block text-sm font-bold text-[#1d4d85] group-hover:text-[#128ef3]">08192-222266</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div className="min-w-0 overflow-hidden rounded-[1.75rem] border border-[#dfeaf4] bg-white shadow-[0_20px_55px_rgba(29,77,133,0.08)]">
+                            <div className="flex items-end justify-between gap-4 px-5 py-5 sm:px-7">
+                                <div>
+                                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#128ef3]">Mavintop Hospital</p>
+                                    <h2 className="mt-1 text-2xl font-bold text-[#18324f]">Our Location</h2>
+                                </div>
+                                <a
+                                    href="https://maps.google.com/?cid=4264543324799771954"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="shrink-0 rounded-xl border border-[#dfeaf4] px-3 py-2 text-xs font-bold text-[#1d4d85] hover:border-[#128ef3] hover:text-[#128ef3]"
+                                >
+                                    Directions
+                                </a>
+                            </div>
+                            <div className="relative mx-5 mb-5 aspect-[4/3] overflow-hidden rounded-2xl border border-[#dfeaf4] bg-[#eef5fb] sm:mx-7 sm:mb-7 lg:min-h-[390px] lg:aspect-auto">
+                                <iframe
+                                    src={googleMapUrl}
+                                    className="absolute inset-0 h-full w-full"
+                                    style={{ border: 0 }}
+                                    allowFullScreen={true}
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    title="Mavintop Hospital location on Google Maps"
+                                />
+                            </div>
+                            <div className="border-t border-[#e8f0f7] px-5 py-4 sm:px-7">
+                                <p className="text-sm font-semibold text-[#52677d]">Shamanur Road, Davanagere – 577004</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
             </SectionWrapper>
         </>
     );

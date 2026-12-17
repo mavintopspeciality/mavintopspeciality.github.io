@@ -1,13 +1,11 @@
-import { SparklesIcon } from '@heroicons/react/20/solid';
-
 type Props = {
   text: string;
 };
 
 const ListItem = ({ text }: Props) => {
   return (
-    <li className="flex lg:items-center gap-3 text-xs xs:text-sm">
-      <SparklesIcon className="h-3 w-3 text-[#2c84f7]" />
+    <li className="flex items-start gap-3 text-sm leading-relaxed sm:text-base text-[#52677d]">
+      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#128ef3]" />
       <p>{text}</p>
     </li>
   );

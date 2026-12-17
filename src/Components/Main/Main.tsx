@@ -6,7 +6,7 @@ import ContactButtons from './ContactButtons';
 
 const Main = () => {
   return (
-    <main className="m-auto max-w-[1250px] px-2 md:px-8 lg:px-16 animate-fadeIn">
+    <main className="m-auto max-w-[1320px] px-4 sm:px-6 md:px-10 lg:px-12">
       <Home />
       <Services />
       <Doctors />

@@ -3,19 +3,26 @@ import ListItem from './ListItem';
 
 const Banner1 = () => {
   return (
-    <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-5 md:gap-10 mt-20 w-full">
-      <div className="max-w-xs md:max-w-md w-full">
-        <h3 className="text-xl font-bold md:text-2xl lg:text-3xl mb-5">
+    <div className="grid sm:grid-cols-[1.1fr_0.9fr] items-center gap-8 md:gap-12 mt-16 sm:mt-20 w-full rounded-[2rem] border border-[#dfeaf4] bg-white/80 p-6 sm:p-8 shadow-[0_20px_55px_rgba(29,77,133,0.08)]">
+      <div className="max-w-md w-full">
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#128ef3]">
+          Patient care
+        </p>
+        <h3 className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05] mb-6 text-[#18324f]">
           {Banner1Data.heading}
         </h3>
-        <ul className="text-sm md:ml-5 gap-2 md:gap-5 flex flex-col">
+        <ul className="gap-3 flex flex-col">
           {Banner1Data.texts.map((text, index) => (
             <ListItem key={index} text={text} />
           ))}
         </ul>
       </div>
-      <div className="bg-[#9ae7ff] shadow-xl rounded-2xl p-5 pb-0 max-w-xs md:max-w-md w-full flex items-center justify-center">
-        <img src={Banner1Data.img} alt="Banner1" className="w-full h-auto object-contain" />
+      <div className="bg-[#edf5fb] rounded-[1.5rem] p-4 sm:p-6 w-full flex items-center justify-center overflow-hidden">
+        <img
+          src={Banner1Data.img}
+          alt="Best medical treatment"
+          className="w-full h-auto object-contain"
+        />
       </div>
     </div>
   );

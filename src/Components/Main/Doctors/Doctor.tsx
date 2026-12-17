@@ -8,14 +8,13 @@ type Props = {
 
 const Doctor = ({ doc }: Props) => {
   return (
-    <div className="flex flex-col items-center space-y-4">
-      {/* <div className="bg-[#9ae7ff] p-3 pb-0 rounded-tl-[100px] rounded-br-[100px] lg:rounded-tl-[130px] lg:rounded-br-[120px] overflow-hidden"> */}
-      <div className="p-3 pb-0 rounded-tl-[100px] rounded-br-[100px] lg:rounded-tl-[130px] lg:rounded-br-[120px] overflow-hidden">
-        <img className="min-w-[180px]" src={doc.img} alt={doc.name} />
+    <div className="flex h-full flex-col items-center">
+      <div className="h-[240px] w-full overflow-hidden rounded-[1.35rem] bg-gradient-to-b from-[#edf5fb] to-[#f7fbfe] sm:h-[260px] lg:h-[220px]">
+        <img className="h-full w-full object-cover object-top [backface-visibility:hidden] [transform:translateZ(0)] transition-transform duration-500 hover:scale-[1.03]" src={doc.img} alt={doc.name} loading="lazy" decoding="async" />
       </div>
-      <div className="pb-5 pt-3 text-center">
-        <h5 className="font-bold">{doc.name}</h5>
-        <p className="text-sm">{doc.job}</p>
+      <div className="w-full px-3 pb-3 pt-5 text-center">
+        <h5 className="text-base font-bold leading-snug text-[#1d4d85] sm:text-lg">{doc.name}</h5>
+        {doc.job && <p className="mt-2 text-sm leading-relaxed text-[#64748b]">{doc.job}</p>}
       </div>
     </div>
   );

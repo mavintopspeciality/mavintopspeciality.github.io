@@ -12,23 +12,28 @@ const Doctors = () => {
         <meta name="robots" content="index, follow" />
       </Helmet>
       <SectionWrapper id="doctors">
-        <h3 className="text-4xl font-extrabold text-center mb-20 text-gradient drop-shadow-md animate-fadeIn">
-          {DoctorsData.heading}
-        </h3>
-        <div className="flex flex-wrap justify-center gap-6 sm:gap-10 px-2 sm:px-5 md:px-0 animate-fadeInUp">
+        <div className="mb-12 text-center">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#128ef3]">Specialist team</p>
+          <h3 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-[#18324f]">
+            {DoctorsData.heading}
+          </h3>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 animate-fadeInUp">
           {DoctorsData.doctors.map((doctor, index) => (
             <div
               key={index}
-              className="p-4 sm:p-5 border border-blue-100 rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300 max-w-[90vw] sm:max-w-xs bg-white/90"
+              className="p-3 sm:p-4 border border-[#dfeaf4] rounded-[1.75rem] shadow-[0_16px_45px_rgba(29,77,133,0.08)] hover:-translate-y-1 hover:shadow-[0_22px_55px_rgba(29,77,133,0.12)] transition-all duration-300 w-full min-h-[350px] bg-white/90"
             >
               <Doctor doc={doctor} />
             </div>
           ))}
         </div>
         <img
-          className="m-auto max-w-full h-auto mt-8 sm:mt-12 rounded-2xl shadow-lg animate-fadeIn"
+          className="m-auto max-w-full h-auto mt-10 sm:mt-14 rounded-[2rem] border border-[#dfeaf4] shadow-[0_20px_55px_rgba(29,77,133,0.10)] animate-fadeIn"
           src={DoctorsData.img}
-          alt="Doctors"
+          alt="Mavintop Hospital specialist team"
+          loading="lazy"
+          decoding="async"
         />
       </SectionWrapper>
     </>

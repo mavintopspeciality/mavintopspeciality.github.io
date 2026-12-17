@@ -24,15 +24,21 @@ const Services = () => {
         <meta name="robots" content="index, follow" />
       </Helmet>
       <SectionWrapper id="services">
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-center mb-8 sm:mb-10 text-gradient drop-shadow-md animate-fadeIn">
-          Services
-        </h2>
-        <div className="flex flex-col lg:flex-row gap-8 sm:gap-10 lg:gap-8 animate-fadeInUp">
+        <div className="mb-10 sm:mb-14 text-center">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#128ef3]">
+            Care, clearly organized
+          </p>
+          <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-[#18324f]">
+            Services
+          </h2>
+        </div>
+        <div className="grid lg:grid-cols-[0.72fr_1.28fr] gap-5 sm:gap-6 animate-fadeInUp rounded-[2rem] border border-[#dfeaf4] bg-white/75 p-4 sm:p-6 shadow-[0_20px_60px_rgba(29,77,133,0.08)]">
           {/* Service Cards */}
-          <div className="w-full lg:w-1/2 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 gap-4 sm:gap-6">
+          <div className="w-full grid grid-cols-1 gap-3 self-stretch" role="tablist" aria-label="Hospital services">
             {ServicesData?.map((service, index) => (
               <Service
                 key={index}
+                index={index}
                 service={service}
                 SelectService={selectedService}
                 setSelectService={setSelectedService}
@@ -40,14 +46,15 @@ const Services = () => {
             ))}
           </div>
           {/* Service Details Panel */}
-          <div className="w-full lg:w-1/2 flex flex-col justify-center items-center">
-            <div className="w-full max-w-xl bg-white/95 rounded-2xl shadow-2xl p-4 sm:p-8 transition-all min-h-[20rem]">
-              <h3 className="text-lg sm:text-2xl font-bold mb-2 sm:mb-4 text-primary text-center">
+          <div className="w-full flex flex-col justify-center items-center">
+            <div className="w-full h-full bg-[#f4f9fd] rounded-[1.5rem] border border-[#dfeaf4] p-5 sm:p-8 transition-all min-h-[20rem]">
+              <p className="mb-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#128ef3]">Selected service</p>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold mb-5 text-[#18324f] text-left">
                 {selectedServiceData?.heading}
               </h3>
               <div className="min-h-[12rem]">
                 {selectedServiceData?.subheading && (
-                  <h4 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3 text-gray-700 text-center">
+                  <h4 className="text-base sm:text-lg font-semibold mb-3 text-[#52677d] text-left">
                     {selectedServiceData.subheading}
                   </h4>
                 )}
@@ -58,7 +65,7 @@ const Services = () => {
                 </ul>
                 {selectedServiceData?.subheading1 && (
                   <>
-                    <h4 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3 text-gray-700 text-center">
+                    <h4 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3 text-[#52677d] text-left">
                       {selectedServiceData.subheading1}
                     </h4>
                     <ul className="grid grid-cols-1 gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6">

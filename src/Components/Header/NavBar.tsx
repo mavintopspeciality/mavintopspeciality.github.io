@@ -1,11 +1,11 @@
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/20/solid';
 import { SelectedPage } from '@/Components/Shared/Types';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import useMediaQuery from '@/Hooks/useMediaQuery';
 
 import Links from './Links';
-/* import Button from '../UI/Button'; */
+
 type Props = {
   flexBetween: string;
   selectedPage: SelectedPage;
@@ -16,44 +16,82 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
   const [isMenuToggled, setIsMenuToggled] = useState<boolean>(false);
   const isAboveMediumScreens = useMediaQuery('(min-width: 900px)');
 
+  useEffect(() => {
+    document.body.style.overflow = isMenuToggled ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuToggled]);
+
+  const closeMenu = () => setIsMenuToggled(false);
+
   return (
-    <nav>
+    <nav aria-label="Primary navigation">
       {isAboveMediumScreens && (
         <div className={`${flexBetween} lg:gap-28 gap-20`}>
-          <div className={`${flexBetween} gap-16`}>
-            <Links
-              selectedPage={selectedPage}
-              setSelectedPage={setSelectedPage}
-            />
+          <div className={`${flexBetween} rounded-full border border-[#dfeaf4] bg-white/90 px-2 py-1.5 shadow-[0_8px_24px_rgba(29,77,133,0.06)]`}>
+            <div className={`${flexBetween} gap-1`}>
+              <Links
+                selectedPage={selectedPage}
+                setSelectedPage={setSelectedPage}
+              />
+            </div>
           </div>
-          {/* <Button>Log In</Button> */}
         </div>
       )}
       {!isAboveMediumScreens && (
-        <button onClick={() => setIsMenuToggled((prev) => !prev)} className="p-2 rounded focus:outline-none focus:ring-2 focus:ring-primary bg-white/80 shadow border border-blue-100">
-          <Bars3Icon className="h-8 w-8" />
+        <button
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded={isMenuToggled}
+          onClick={() => setIsMenuToggled(true)}
+          className="grid h-11 w-11 place-items-center rounded-xl border border-[#dfeaf4] bg-white text-[#1d4d85] shadow-sm"
+        >
+          <Bars3Icon className="h-6 w-6" />
         </button>
       )}
-      {/* MOBILE MENU MODAL */}
-      {!isAboveMediumScreens && isMenuToggled && (
-        <div
-          className="fixed inset-0 z-40 bg-gray-800 bg-opacity-90 flex flex-col items-center justify-center transition-transform duration-300 ease-in-out px-4 min-h-screen min-w-full"
-          onClick={() => setIsMenuToggled(false)}
-        >
-          {/* CLOSE ICON */}
-          <div className="absolute top-4 right-4" onClick={e => e.stopPropagation()}>
-            <button onClick={() => setIsMenuToggled(false)} className="text-white bg-black/40 hover:bg-black/70 rounded-full p-2 focus:outline-none focus:ring-2 focus:ring-primary">
-              <XMarkIcon className="h-10 w-10" />
-            </button>
-          </div>
 
-          {/* MENU ITEMS */}
-          <div className="flex flex-col items-center gap-6 text-lg sm:text-2xl text-white" onClick={e => e.stopPropagation()}>
-            <a href="#home" onClick={() => setIsMenuToggled(false)} className="hover:text-gray-300 transition-colors duration-200 py-2 px-4 rounded focus:outline-none focus:ring-2 focus:ring-primary">Home</a>
-            <a href="#services" onClick={() => setIsMenuToggled(false)} className="hover:text-gray-300 transition-colors duration-200 py-2 px-4 rounded focus:outline-none focus:ring-2 focus:ring-primary">Services</a>
-            <a href="#doctors" onClick={() => setIsMenuToggled(false)} className="hover:text-gray-300 transition-colors duration-200 py-2 px-4 rounded focus:outline-none focus:ring-2 focus:ring-primary">Doctors</a>
-            <a href="#contact" onClick={() => setIsMenuToggled(false)} className="hover:text-gray-300 transition-colors duration-200 py-2 px-4 rounded focus:outline-none focus:ring-2 focus:ring-primary">Contact</a>
-          </div>
+      {!isAboveMediumScreens && isMenuToggled && (
+        <div className="fixed inset-0 z-40 bg-[#18324f]/35 backdrop-blur-sm" onClick={closeMenu} role="presentation">
+          <aside
+            className="ml-auto flex h-full w-[min(86vw,360px)] flex-col bg-white px-5 pb-8 pt-4 shadow-[-20px_0_50px_rgba(29,77,133,0.18)]"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="mb-10 flex items-center justify-between border-b border-[#edf3f8] pb-4">
+              <p className="font-bold text-[#1d4d85]">Explore Mavintop</p>
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={closeMenu}
+                className="grid h-11 w-11 place-items-center rounded-xl bg-[#edf5fb] text-[#1d4d85]"
+              >
+                <XMarkIcon className="h-6 w-6" />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              {['Home', 'Services', 'Doctors', 'Contact'].map((item) => (
+                <a
+                  key={item}
+                  href={`#${item.toLowerCase()}`}
+                  onClick={closeMenu}
+                  className="rounded-2xl px-5 py-4 text-lg font-bold text-[#1d4d85] hover:bg-[#edf6ff] hover:text-[#128ef3]"
+                >
+                  {item}
+                </a>
+              ))}
+            </div>
+
+            <a
+              href="tel:08192222266"
+              className="mt-auto flex min-h-12 items-center justify-center rounded-full bg-[#128ef3] px-5 py-3 font-bold text-white shadow-[0_12px_28px_rgba(18,142,243,0.22)]"
+            >
+              Call 08192-222266
+            </a>
+          </aside>
         </div>
       )}
     </nav>
