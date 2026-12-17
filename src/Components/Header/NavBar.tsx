@@ -1,6 +1,7 @@
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/20/solid';
 import { SelectedPage } from '@/Components/Shared/Types';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import useMediaQuery from '@/Hooks/useMediaQuery';
 
@@ -17,10 +18,22 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
   const isAboveMediumScreens = useMediaQuery('(min-width: 900px)');
 
   useEffect(() => {
-    document.body.style.overflow = isMenuToggled ? 'hidden' : '';
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = isMenuToggled ? 'hidden' : previousOverflow;
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
     };
+  }, [isMenuToggled]);
+
+  useEffect(() => {
+    if (!isMenuToggled) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuToggled(false);
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
   }, [isMenuToggled]);
 
   const closeMenu = () => setIsMenuToggled(false);
@@ -51,10 +64,10 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
         </button>
       )}
 
-      {!isAboveMediumScreens && isMenuToggled && (
-        <div className="fixed inset-0 z-40 bg-[#18324f]/35 backdrop-blur-sm" onClick={closeMenu} role="presentation">
+      {!isAboveMediumScreens && isMenuToggled && createPortal(
+        <div className="fixed inset-0 z-[100] bg-[#18324f]/45 backdrop-blur-sm" onClick={closeMenu} role="presentation">
           <aside
-            className="ml-auto flex h-full w-[min(86vw,360px)] flex-col bg-white px-5 pb-8 pt-4 shadow-[-20px_0_50px_rgba(29,77,133,0.18)]"
+            className="ml-auto flex h-[100dvh] w-[min(86vw,360px)] flex-col overflow-y-auto bg-white px-5 pb-8 pt-4 shadow-[-20px_0_50px_rgba(29,77,133,0.18)]"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
@@ -92,7 +105,8 @@ const NavBar = ({ flexBetween, selectedPage, setSelectedPage }: Props) => {
               Call 08192-222266
             </a>
           </aside>
-        </div>
+        </div>,
+        document.body
       )}
     </nav>
   );

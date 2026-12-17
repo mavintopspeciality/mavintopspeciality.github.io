@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { timingsAndHolidays, googleMapUrl } from '@/Components/Shared/Consts';
+import { timingsAndHolidays, googleMapUrl, contactDetails } from '@/Components/Shared/Consts';
 import SectionWrapper from '../SectionWrapper';
 
 const Contact: React.FC = () => {
@@ -48,10 +48,10 @@ const Contact: React.FC = () => {
                                 ))}
                             </dl>
 
-                            <div className="grid gap-3 border-t border-[#e8f0f7] bg-[#f7fbff] p-5 sm:grid-cols-2 sm:p-7">
+                            <div className="grid gap-3 border-t border-[#e8f0f7] bg-[#f7fbff] p-5 sm:grid-cols-[0.9fr_1.1fr] sm:p-6">
                                 <a
                                     href={`mailto:${timingsAndHolidays.email}`}
-                                    className="group flex min-w-0 items-center gap-3 rounded-2xl border border-[#dfeaf4] bg-white p-4 hover:border-[#75c6fc] hover:shadow-md"
+                                    className="group flex min-w-0 items-center gap-3 rounded-2xl border border-[#dfeaf4] bg-white p-3 hover:border-[#75c6fc] hover:shadow-md"
                                 >
                                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#edf6ff] text-[#128ef3]" aria-hidden="true">
                                         <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2"><path d="M3 6.5h18v11H3z"/><path d="m3 7 9 7 9-7"/></svg>
@@ -61,22 +61,27 @@ const Contact: React.FC = () => {
                                         <span className="mt-0.5 block break-all text-sm font-bold text-[#1d4d85] group-hover:text-[#128ef3]">{timingsAndHolidays.email}</span>
                                     </span>
                                 </a>
-                                <a
-                                    href={`tel:${timingsAndHolidays.contact.split(',')[0].trim()}`}
-                                    className="group flex items-center gap-3 rounded-2xl border border-[#dfeaf4] bg-white p-4 hover:border-[#75c6fc] hover:shadow-md"
-                                >
-                                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#edf6ff] text-[#128ef3]" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2"><path d="M7.2 3h3l1.2 4.4-2 1.5a15 15 0 0 0 5.7 5.7l1.5-2 4.4 1.2v3c0 2.2-1.8 4-4 4C10.2 20.8 3.2 13.8 3.2 7c0-2.2 1.8-4 4-4Z"/></svg>
-                                    </span>
-                                    <span>
-                                        <span className="block text-xs font-bold uppercase tracking-wider text-[#64748b]">Call us</span>
-                                        <span className="mt-0.5 block text-sm font-bold text-[#1d4d85] group-hover:text-[#128ef3]">08192-222266</span>
-                                    </span>
-                                </a>
+                                <div className="min-w-0 rounded-2xl border border-[#dfeaf4] bg-white p-3">
+                                    <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#64748b]">Call us</p>
+                                    <div className="grid grid-cols-1 gap-1.5 min-[560px]:grid-cols-2 lg:grid-cols-1 min-[1280px]:grid-cols-2">
+                                        {contactDetails.phoneNumbers.map((number) => (
+                                            <a
+                                                key={number}
+                                                href={`tel:${number.replace(/[^\d+]/g, '')}`}
+                                                className="inline-flex min-h-[40px] items-center rounded-lg bg-[#f4f9fd] px-2 text-xs font-bold tracking-tight text-[#1d4d85] hover:bg-[#e9f5ff] hover:text-[#128ef3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128ef3]"
+                                            >
+                                                <svg className="mr-1.5 h-3 w-3 shrink-0 text-[#128ef3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                                                    <path d="M7.2 3h3l1.2 4.4-2 1.5a15 15 0 0 0 5.7 5.7l1.5-2 4.4 1.2v3c0 2.2-1.8 4-4 4C10.2 20.8 3.2 13.8 3.2 7c0-2.2 1.8-4 4-4Z" />
+                                                </svg>
+                                                {number}
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <div className="min-w-0 overflow-hidden rounded-[1.75rem] border border-[#dfeaf4] bg-white shadow-[0_20px_55px_rgba(29,77,133,0.08)]">
+                        <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-[#dfeaf4] bg-white shadow-[0_20px_55px_rgba(29,77,133,0.08)]">
                             <div className="flex items-end justify-between gap-4 px-5 py-5 sm:px-7">
                                 <div>
                                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#128ef3]">Mavintop Hospital</p>
@@ -91,7 +96,7 @@ const Contact: React.FC = () => {
                                     Directions
                                 </a>
                             </div>
-                            <div className="relative mx-5 mb-5 aspect-[4/3] overflow-hidden rounded-2xl border border-[#dfeaf4] bg-[#eef5fb] sm:mx-7 sm:mb-7 lg:min-h-[390px] lg:aspect-auto">
+                            <div className="relative mx-5 mb-5 min-h-[280px] flex-1 aspect-[4/3] overflow-hidden rounded-2xl border border-[#dfeaf4] bg-[#eef5fb] sm:mx-7 sm:mb-7 lg:min-h-[390px] lg:aspect-auto">
                                 <iframe
                                     src={googleMapUrl}
                                     className="absolute inset-0 h-full w-full"

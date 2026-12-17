@@ -74,8 +74,10 @@ img {
 }
 
 .app {
-  min-width: 320px;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
+  overflow-x: clip;
   background:
     linear-gradient(rgba(255,255,255,0.16), rgba(255,255,255,0.16)),
     none;
@@ -93,7 +95,12 @@ img {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 4.5rem -100vw 1.5rem;
+  top: 4.5rem;
+  bottom: 1.5rem;
+  left: 50%;
+  right: auto;
+  width: 100vw;
+  transform: translateX(-50%);
   background: linear-gradient(180deg, rgba(237, 246, 253, 0.58), rgba(247, 251, 255, 0.30));
   border-top: 1px solid rgba(223, 234, 244, 0.72);
   border-bottom: 1px solid rgba(223, 234, 244, 0.72);
@@ -139,7 +146,13 @@ input:focus, textarea:focus, select:focus {
 }
 
 @media (max-width: 767px) {
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
   .app section:nth-of-type(even)::before {
-    inset: 3.5rem -100vw 1rem;
+    top: 3.5rem;
+    bottom: 1rem;
   }
 }

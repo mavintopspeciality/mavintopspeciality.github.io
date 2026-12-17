@@ -16,6 +16,7 @@ import hero13 from '@/assets/Images/Hero/hero13.jpg';
 import hero14 from '@/assets/Images/Hero/hero14.jpg';
 import hero15 from '@/assets/Images/Hero/hero15.jpg';
 import SectionWrapper from '../SectionWrapper';
+import AnchorLink from 'react-anchor-link-smooth-scroll';
 // import Appointment from '@/Components/Main/Appointment/Appointment';
 import { useState, useRef, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
@@ -121,9 +122,9 @@ const Home: React.FC = () => {
             <h2 className="mt-6 text-lg sm:text-xl font-bold text-[#1d4d85]">Maternal and Child Health | Infertility Care Unit (MICU)</h2>
             <h3 className="mt-2 text-base sm:text-lg leading-relaxed text-[#64748b]">Where Every Life Begins with Care and Compassion</h3>
             <p className="mt-5 max-w-lg text-sm sm:text-base leading-7 text-[#52677d]">Dedicated to excellence in maternal, child, and infertility care, empowering families with advanced medical expertise and unwavering compassion.</p>
-            <div className="mt-7 flex flex-col xs:flex-row items-stretch xs:items-center justify-center md:justify-start gap-3">
-              <a href="#contact" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#128ef3] px-7 py-3 text-sm font-bold text-white shadow-[0_14px_30px_rgba(18,142,243,0.25)] hover:-translate-y-0.5 hover:bg-[#0d78cd]">Book an appointment</a>
-              <a href="#services" className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#d6e5f2] bg-white px-7 py-3 text-sm font-bold text-[#1d4d85] shadow-sm hover:-translate-y-0.5 hover:border-[#128ef3]/40">Explore services</a>
+            <div id="hero-actions" className="mt-7 grid w-full grid-cols-1 gap-3 min-[900px]:grid-cols-2 md:max-w-[430px]">
+              <AnchorLink href="#contact" className="inline-flex h-[48px] min-h-[48px] w-full items-center justify-center whitespace-nowrap rounded-full bg-[#128ef3] px-3 text-center text-sm font-bold text-white shadow-[0_14px_30px_rgba(18,142,243,0.25)] hover:-translate-y-0.5 hover:bg-[#0d78cd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128ef3]">Contact Us</AnchorLink>
+              <AnchorLink href="#services" className="inline-flex h-[48px] min-h-[48px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#d6e5f2] bg-white px-3 text-center text-sm font-bold text-[#1d4d85] shadow-sm hover:-translate-y-0.5 hover:border-[#128ef3]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128ef3]">Explore services</AnchorLink>
             </div>
             <div className="mt-7 grid grid-cols-3 gap-2 border-t border-[#dfeaf4] pt-5 text-center md:text-left">
               <div>
