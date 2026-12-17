@@ -20,6 +20,7 @@ import AnchorLink from 'react-anchor-link-smooth-scroll';
 // import Appointment from '@/Components/Main/Appointment/Appointment';
 import { useState, useRef, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { createPortal } from 'react-dom';
 
 const heroImages = [
   hero, hero1, hero2, hero3, hero4, hero5, hero6, hero7, hero8, hero9, hero10, hero11, hero12, hero13, hero14, hero15
@@ -69,6 +70,22 @@ const Home: React.FC = () => {
   }, [totalSlides]);
 
   // Swipe for full view
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeLightbox();
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [isLightboxOpen]);
+
   useEffect(() => {
     if (!isLightboxOpen) return;
     const img = lightboxImgRef.current;
@@ -175,15 +192,19 @@ const Home: React.FC = () => {
               ))}
             </div>
             {/* Lightbox Overlay */}
-            {isLightboxOpen && (
+            {isLightboxOpen && createPortal(
               <div
-                className="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
                 onClick={closeLightbox}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Hospital photo gallery"
                 tabIndex={-1}
               >
                 <button
+                  type="button"
                   onClick={(e) => { e.stopPropagation(); closeLightbox(); }}
-                  className="absolute top-6 right-8 text-white text-4xl font-bold bg-black/40 rounded-full p-2 hover:bg-black/70 z-60"
+                  className="absolute right-4 top-4 z-[110] grid h-12 w-12 place-items-center rounded-full bg-black/60 text-4xl font-bold leading-none text-white shadow-lg hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:right-6 sm:top-6"
                   aria-label="Close"
                 >
                   &times;
@@ -193,7 +214,7 @@ const Home: React.FC = () => {
                     e.stopPropagation();
                     setLightboxIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
                   }}
-                  className="absolute left-8 top-1/2 text-white bg-black/40 hover:bg-black/70 rounded-full p-3 z-60"
+                  className="absolute left-2 top-1/2 z-[110] rounded-full bg-black/60 p-2 text-white hover:bg-black/80 sm:left-6 sm:p-3"
                   style={{ transform: 'translateY(-50%)', transition: 'none' }}
                   aria-label="Previous image"
                   tabIndex={0}
@@ -205,7 +226,7 @@ const Home: React.FC = () => {
                   ref={lightboxImgRef}
                   src={heroImages[lightboxIndex]}
                   alt={`Mavintop Hospital Davanagere gallery image ${lightboxIndex + 1}`}
-                  className="max-h-[95vh] max-w-[98vw] rounded-2xl shadow-2xl object-contain bg-white"
+                  className="max-h-[85vh] max-w-[96vw] rounded-2xl bg-white object-contain shadow-2xl sm:max-h-[90vh]"
                   onClick={e => e.stopPropagation()}
                   tabIndex={0}
                 />
@@ -214,7 +235,7 @@ const Home: React.FC = () => {
                     e.stopPropagation();
                     setLightboxIndex((prev) => (prev + 1) % totalSlides);
                   }}
-                  className="absolute right-8 top-1/2 text-white bg-black/40 hover:bg-black/70 rounded-full p-3 z-60"
+                  className="absolute right-2 top-1/2 z-[110] rounded-full bg-black/60 p-2 text-white hover:bg-black/80 sm:right-6 sm:p-3"
                   style={{ transform: 'translateY(-50%)', transition: 'none' }}
                   aria-label="Next image"
                   tabIndex={0}
@@ -222,7 +243,8 @@ const Home: React.FC = () => {
                 >
                   <svg width="36" height="36" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
                 </button>
-              </div>
+              </div>,
+              document.body
             )}
           </div>
         </div>
